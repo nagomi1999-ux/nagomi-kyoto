@@ -324,31 +324,37 @@ html,body{overflow-x:hidden;min-height:100vh;background:var(--cream);font-family
     </div>
   </div>
 
-  <!-- 診断完了：結果はLINEで確認 -->
+  <!-- 診断完了：タイプをチラ見せ → 詳細はLINEで -->
   <div class="step" id="step-result">
     <div class="result-header">
       <div class="welcome-flower">🌸</div>
-      <div class="result-title">診断が終わりました</div>
-      <div class="result-body">診断結果は、このページには表示されません。<br>LINEを開いて、入力済みのメッセージを送信すると、あなたのタイプ別の結果が届きます。</div>
+      <div class="result-title">診断おつかれさまでした</div>
+      <div style="margin-top:16px">
+        <div class="result-type" id="resultType"></div>
+        <div class="result-type-badge" id="resultBadge"></div>
+      </div>
+      <div id="resultHint" style="font-family:'Noto Serif JP',serif;font-size:19px;color:var(--text-mid);margin-top:14px;line-height:1.7"></div>
+    </div>
+
+    <div class="bridge-text">
+      あなたのタイプの詳しい解説と<br>セルフケアのアドバイスを<br>LINEでお届けしますね。<br><br>下のボタンからメッセージを送信してください。
     </div>
 
     <div class="line-cta-box">
       <div class="line-cta-badge">🎁 2つの無料プレゼント</div>
       <div class="line-cta-text">
-        下のボタンを押すとLINEが開きます。<br>
-        LINEを開くと、診断結果を知らせるメッセージが入力されています。<br>
-        そのまま送信していただくと、
+        メッセージを送信すると、<br>以下の2つが届きます🌸
       </div>
       <div class="line-gift-box">
-        <div class="line-gift-item"><strong>1・</strong>🌸 あなたの残高タイプ別の<br>詳しい結果（すぐに届きます）</div>
-        <div class="line-gift-item"><strong>2・</strong>🌷 <strong>7日間連続</strong>でお届け<br>「セロトニンの分泌を助ける<br>7つの習慣」<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（例：①朝日を浴びる ②リズム運動を取り入れる…など、今日からできる簡単な習慣を毎日1枚ずつ）</span></div>
+        <div class="line-gift-item" id="giftItem1"><strong>1・</strong>🌸 あなたの残高タイプの<br>詳しい解説<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（すぐに届きます）</span></div>
+        <div class="line-gift-item" id="giftItem2"><strong>2・</strong>🌷 <strong>7日間連続</strong>でお届け<br>「セロトニンの分泌を助ける<br>7つの習慣」<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（例：①朝日を浴びる ②リズム運動を取り入れる…など、今日からできる簡単な習慣を毎日1枚ずつ）</span></div>
       </div>
-      <div class="line-cta-text" style="margin-top:12px">が、届きます🌸</div>
+      <div class="line-cta-text" style="font-size:14px;color:var(--text-light);margin-top:4px">いつでもブロックOK。しつこい配信はしません。</div>
 
       <div class="device-box device-box-sp">
         <div class="device-box-title">📱 スマホの方はこちら</div>
         <div class="device-box-note">下のボタンからどうぞ🌸</div>
-        <button class="btn-line" onclick="openLine()">🌸 LINEを開く</button>
+        <button class="btn-line" onclick="openLine()">🌸 LINEで結果を受け取る</button>
       </div>
 
       <div class="device-divider"><span class="device-divider-text">または</span></div>
@@ -430,33 +436,34 @@ function calcScore() {
 }
 
 const results = [
-  {
-    min:0, max:4,
-    type:'A',
-    icon:'🌷',
-    meter:'●●●●○',
-    title:'セロトニン残高：今は十分\nからだのサインは見逃しがち',
-    body:'今は、心のバランスは\n保てているようです。\n\nただ、気持ちより先に、\nお顔やからだの変化として\n気づくことも多いもの。\n\nまぶたの重さ、背中のこわばり、\nなんとなく元気が出ない感じ——\n自分では気づきにくいところから\n始まります。\n\n「もうちょっと元気に」と思ったら、\nそれが見直しどきです。'
-  },
-  {
-    min:5, max:11,
-    type:'B',
-    icon:'🌸',
-    meter:'●●●○○',
-    title:'セロトニン残高：半分くらい\n分泌が少し落ちているかも',
-    body:'頑張っているのに、なんとなく満たされない。\nそれは性格のせいでも、年齢のせいでもありません。\n\nセロトニンの分泌が\n少し落ちているサインかもしれません。'
-  },
-  {
-    min:12, max:20,
-    type:'C',
-    icon:'💐',
-    meter:'●○○○○',
-    title:'セロトニン残高：ほぼゼロ\n何年も引き出しっぱなしです',
-    body:'気づいたら、自分の分は残っていなかった。\nそんな状態が続いていませんか？\n\n幸せホルモン（セロトニン）が\n不足している可能性が高いです。\n一人で抱え込まないで、ご相談ください。'
-  }
+  { min:0,  max:4,  type:'A', icon:'🌷', hint:'いい感じかも…？' },
+  { min:5,  max:11, type:'B', icon:'🌸', hint:'今が分かれ目。このままだと足りなくなるかも…' },
+  { min:12, max:20, type:'C', icon:'💐', hint:'限界が近いかも…？' }
 ];
 
 let currentResultType = '';
+
+/* 結果画面にタイプ情報を表示する共通関数 */
+function populateResult(r) {
+  currentResultType = r.type;
+  // タイプ名＋一言だけ見せる（チラ見せ）
+  document.getElementById('resultType').textContent = r.type + 'タイプ';
+  document.getElementById('resultBadge').textContent = r.type;
+  document.getElementById('resultHint').textContent = r.hint;
+  // ギフト1：タイプ別の解説
+  document.getElementById('giftItem1').innerHTML =
+    '<strong>1・</strong>🌸 あなたの「<strong>' + r.type + 'タイプ</strong>」の<br>詳しい解説<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（すぐに届きます）</span>';
+  // ギフト2：タイプ別の7つの習慣への導入文
+  var habit2 = {
+    A: '今の良い状態をキープするために、<br>ぜひ日々の生活に取り入れてみてください。',
+    B: 'これ以上減らさないために、<br>今日からできることを始めてみませんか？',
+    C: 'とても簡単な内容ばかりです。<br>まずは一つ、試してみてください。'
+  };
+  document.getElementById('giftItem2').innerHTML =
+    '<strong>2・</strong>🌷 <strong>7日間連続</strong>でお届け<br>「セロトニンの分泌を助ける<br>7つの習慣」<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">' + habit2[r.type] + '<br>明日から毎日1つずつ届きます</span>';
+  // LINE関連
+  renderQrForType(r.type);
+}
 
 function showResult() {
   if (!answers[TOTAL_Q]) {
@@ -465,17 +472,8 @@ function showResult() {
   }
   const score = calcScore();
   const r = results.find(x => score >= x.min && score <= x.max) || results[2];
-  currentResultType = r.type;
-
-  updateSendMsg(r.type);
-  renderQrForType(r.type);
+  populateResult(r);
   showStep('result');
-}
-
-function updateSendMsg(type) {
-  document.querySelectorAll('.send-msg').forEach(function(el) {
-    el.textContent = '「残高' + type + 'でした」';
-  });
 }
 
 function openLine() {
@@ -506,10 +504,7 @@ function renderQrForType(type) {
   if (t) {
     const r = results.find(x => x.type === t.toUpperCase());
     if (r) {
-      currentResultType = r.type;
-      updateSendMsg(r.type);
-      renderQrForType(r.type);
-
+      populateResult(r);
       showStep('result');
     }
   }
