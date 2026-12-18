@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>セロトニンの分泌を助ける7つの習慣</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: phone-width single column, one task per screen, big type and tight side margins */
+:root{
+  --bg:#E8F1E8; --card:#FFFFFF; --ink:#16211B; --ink2:#2E3F34;
+  --green:#1F6B4A; --green-d:#134C34; --sun:#B8470F; --sun-bg:#FFF0D9; --line:#7FA08B; --soft:#D9EADC;
+  --font:'BIZ UDPGothic','Hiragino Sans','Hiragino Kaku Gothic ProN','Meiryo',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:24px;line-height:1.8;font-weight:400}
+#app{max-width:520px;margin:0 auto;padding:10px 10px 48px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.demo{background:#fff;border:3px dashed var(--line);border-radius:14px;padding:10px 12px;font-size:20px;line-height:1.6;color:var(--ink2)}
+.demo b{color:var(--ink)}
+.demo .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.mini{font-size:20px;font-weight:700;min-height:48px;padding:4px 14px;border-radius:10px;border:2px solid var(--green);background:#fff;color:var(--green-d);cursor:pointer}
+.mini.on{background:var(--green);color:#fff}
+.mini[disabled]{background:#cfd8d1;border-color:#6d7f73;color:#1e2a22;cursor:default}
+.top{padding:6px 4px 0}
+.brand{font-size:20px;font-weight:700;color:var(--green-d)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.help{min-height:52px;padding:4px 20px;border-radius:999px;border:3px solid var(--green);background:#fff;color:var(--green-d);font-size:22px;font-weight:700;cursor:pointer}
+h1{font-size:28px;line-height:1.5;margin:0;font-weight:700}
+h2{font-size:28px;line-height:1.5;margin:0 0 6px;font-weight:700}
+.badge{display:inline-block;margin-top:6px;font-size:20px;font-weight:700;background:var(--soft);border:2px solid var(--green);color:var(--green-d);border-radius:999px;padding:2px 14px}
+.stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.st{aspect-ratio:1;min-height:46px;border-radius:50%;border:3px solid var(--line);background:#fff;font-size:24px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.st.done{background:var(--green);border-color:var(--green);color:#fff}
+.st.cur{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.st.lock{border-style:dashed;background:#D5DED7;color:var(--ink2)}
+.legend{font-size:20px;color:var(--ink2);margin:-4px 4px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 14px}
+.label{font-size:20px;font-weight:700;color:var(--sun);margin:0}
+.card p{margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+.intro{background:var(--sun-bg);border:2px solid #D9A25B;border-radius:14px;padding:12px;margin:10px 0 4px}
+.intro .label{color:var(--ink)}
+.hero{display:block;height:auto;margin:12px auto 4px;border-radius:16px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.hero.full{-webkit-mask-image:none;mask-image:none}
+.blk{border:2px solid;border-radius:16px;padding:12px;margin-top:14px}
+.blk h3{font-size:24px;line-height:1.5;margin:0 0 6px;font-weight:700}
+.blk p{margin:0 0 10px}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:0 0 10px;padding-left:1.3em}
+.blk li{margin:2px 0}
+.who{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.who img{width:104px;height:auto;flex:none;-webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);mask-image:radial-gradient(closest-side,#000 86%,transparent 100%)}
+.who b{font-size:24px;line-height:1.5}
+.sh{background:#FFF7EC;border-color:#D9A25B}
+.why{background:#FFF8D6;border-color:#C9A52E}
+.why h3{color:#6B4300}
+.pt{background:#FFEAF0;border-color:#D07A96}
+.pt h3{color:#8A2C48}
+.ch{background:#E3F2E6;border-color:var(--green)}
+.ch h3{color:var(--green-d)}
+.ch h3::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;margin-right:8px;border-radius:50%;background:var(--green);color:#fff;font-size:20px;vertical-align:1px}
+.rc{background:#fff;border-color:#E0A06A}
+.rc h3{color:#8A4A12}
+.miu{background:#fff;border-color:var(--line);border-left:8px solid var(--green)}
+.miu h3{color:var(--green-d)}
+.nx{background:var(--sun-bg);border-color:var(--sun)}
+.nx h3{color:var(--sun)}
+.nx .btn{margin-top:10px}
+.warn{font-weight:700;color:#7A2E0A}
+.tool{background:var(--soft);border:2px solid var(--green)}
+.tool h3{font-size:24px;margin:0 0 8px;font-weight:700}
+.sub{font-size:22px;color:var(--ink2);margin:0 0 10px}
+.btn{display:block;width:100%;min-height:68px;border-radius:16px;border:3px solid var(--green);background:var(--green);color:#fff;font-size:24px;font-weight:700;cursor:pointer;padding:8px 14px;line-height:1.5}
+.btn.alt{background:#fff;color:var(--green-d)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:1;background:#cfd8d1;border-color:#6d7f73;color:#1e2a22}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:60px;padding:6px 16px;border-radius:14px;border:3px solid var(--green);background:#fff;font-size:24px;font-weight:700;color:var(--green-d);cursor:pointer;line-height:1.4}
+.chip.on{background:var(--green);color:#fff}
+textarea,select{width:100%;font-family:inherit;font-size:24px;line-height:1.6;color:var(--ink);background:#fff;border:3px solid var(--green);border-radius:14px;padding:10px}
+textarea{min-height:130px;resize:vertical}
+.big{width:210px;height:210px;margin:6px auto 12px;border-radius:50%;border:6px solid var(--green);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;color:var(--green-d);cursor:pointer;transition:transform .35s ease;user-select:none;-webkit-user-select:none;padding:0}
+.big.on{transform:scale(1.12);background:var(--soft)}
+.big .num{font-size:72px;line-height:1.1}
+.big .unit{font-size:24px}
+.big .word{font-size:48px}
+.dark{background:#16261F;border-color:#16261F;color:#fff}
+.dark .sub,.dark h3{color:#fff}
+.dark .big{background:#16261F;border-color:#fff;color:#fff;cursor:default}
+.ok{background:#fff;border:3px solid var(--green);border-radius:14px;padding:12px;margin-top:12px;color:var(--ink)}
+.rec{padding:10px 0;border-top:2px solid var(--line)}
+.rec:first-of-type{border-top:0}
+.rec b{display:block}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
+.step+.step{border-top:2px solid var(--line)}
+.no{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.step b{color:var(--ink)}
+.chip.off{background:#E4E8E5;border:3px dashed #6d7f73;color:#2E3F34;cursor:default}
+.chip small{font-size:20px;font-weight:700}
+.cand{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-weight:700}
+.cand+.cand{border-top:2px solid var(--line)}
+.lead{font-size:24px;margin:0 0 10px}
+.plan{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 8px;margin-top:10px}
+.plan b{display:flex;align-items:center;gap:8px;font-size:26px;color:var(--green-d);margin-bottom:4px}
+.plan .pn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-size:24px;text-align:center;line-height:34px}
+.plan ul{list-style:none;margin:0;padding:0}
+.plan li{font-size:24px;line-height:1.5;padding:2px 0}
+.plan li small{display:block;font-size:22px;font-weight:400;color:var(--ink2)}
+.plan li.star{font-weight:700}
+.only{font-size:24px;font-weight:700;color:var(--sun);border:2px solid var(--sun);border-radius:12px;padding:6px 10px;margin:0 0 6px}
+.vow{font-size:24px;font-weight:700;margin:12px 0 0;color:var(--ink)}
+.fine{font-size:20px;color:var(--ink2);margin-top:8px}
+.link{background:none;border:0;font-size:22px;font-weight:700;color:var(--green-d);text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var KEY='nagomi7-v1';
+/* 各日の中身。img: m=しあわせちゃんの小さな絵 / h=場面の絵 / w=場面の幅(%) / full=下をぼかさない */
+var DAYS=[
+ {s:'朝日',t:'朝日を浴びよう！',m:'7img/d1m.jpg',h:'7img/d1s.jpg',w:100,full:1,
+  who:['こんにちは！','今日は、朝の光を浴びて、からだと心のスイッチを入れてみましょう。','太陽を見つめる必要はありません。カーテンを開けて、空の明るさを感じるだけで十分です♪'],
+  why:['目の奥の網膜が朝の光を感じると、セロトニンが作られやすくなり、体内時計のリズムが整います。','日中は気分が前向きになりやすくなり、セロトニンは眠りを助ける「メラトニン」の原料にもなります。'],
+  ch:'朝の光を感じて、5〜15分ほど過ごしてみよう！',
+  warn:'※強い日差しを直視すると目を傷める恐れがあります。太陽は見つめないでくださいね。'},
+ {s:'リズム運動',t:'一定のリズムでからだを動かしてみよう！',m:'7img/d2m.jpg',h:'7img/d2s.jpg',w:66,
+  who:['こんにちは！','今日は、少しだけからだを動かして、こころもからだもリフレッシュしましょう。','「いち、に、いち、に」と自分でリズムを取りながら、一定のリズムで続けるのがポイントです♪'],
+  rc:['おすすめの動き',['軽いウォーキング','ストレッチ','ラジオ体操','階段の上り下り など']],
+  why:['ウォーキングや軽いストレッチなどの一定のリズム運動は、セロトニンの活性化につながると考えられています。','続けると、気分が前向きになりやすく、ストレスを感じにくくなり、心とからだのリズムが整いやすくなります。','「少し物足りないかな？」くらいが、無理なく続けるコツです。'],
+  ch:'10分間、一定のリズムでからだを動かしてみよう！'},
+ {s:'咀嚼',t:'よく噛んで食事をしよう！',h:'7img/d3.jpg',w:60,hero:1,
+  who:['こんにちは！','今日は、「よく噛んで食べること」を意識してみましょう。','一口ごとに、ゆっくり味わいながら噛むと、食事の時間も心地よいリズムになりますよ♪'],
+  rc:['おすすめの食品',['大豆製品（お味噌や納豆など）','バナナ','乳製品（牛乳やヨーグルトなど）']],
+  why:['「噛むこと（咀嚼）」も、一定のリズム運動です。リズミカルに噛むことは、セロトニンの活性化につながると考えられています。','また、大豆製品、バナナ、乳製品には、セロトニンの材料となる栄養素が含まれています。'],
+  ch:'一口30回を目安によく噛んで食べてみよう！最初の一口だけでもOKです。一口入れて、お箸を置いて、30回。',
+  miu:['私も初めて30回噛んだ時、普段いかに無意識に食べているかと思いました。']},
+ {s:'湯船',t:'湯船にゆっくり浸かろう！',m:'7img/d4m.jpg',h:'7img/d4s.jpg',w:56,
+  who:['こんにちは。','今日は、湯船にゆっくり浸かって、心とからだをほっとひと休みさせてあげましょう。','38〜40℃くらいのぬるめのお湯に、10〜15分ほど。スマホは置いて、ぼーっと過ごしてみてくださいね。'],
+  why:['ぬるめのお湯で緊張がほぐれると、副交感神経が優位になり、自律神経のバランスが整いやすくなると考えられています。','寝つきが良くなったり、ぐっすり眠りやすくなったりすることも期待できます。一日の終わりに、心とからだを「おやすみモード」に切り替えましょう。'],
+  ch:'38〜40℃のお湯に10〜15分、ゆっくり浸かってみよう！湯船で「あ〜」と言いながら、力を抜いてみてください。'},
+ {s:'気持ち',t:'気持ちを言葉にしてみよう',m:'7img/d5m.jpg',h:'7img/d5s.jpg',w:64,
+  who:['こんにちは。','今日は、自分の気持ちを少しだけ外に出してみませんか？','「しんどいな…」「疲れたな…」「寂しいな…」「なんだかイライラする…」','そんな気持ちがあっても大丈夫。無理に元気になろうとしなくてもいいんです。','まずは、「私は今、こんな気持ちなんだな」と認めてあげましょう。'],
+  why:['つらい気持ちを一人で抱え込み続けると、心は知らず知らずのうちに疲れ、脳が緊張した状態になって、セロトニンが働きにくくなると考えられています。','「こんなこと思っちゃダメ」と我慢せず、「私は今、こう感じているんだな」と認めてあげることが、心をいたわる第一歩です。心の中だけに閉じ込めないことが大切です。'],
+  ch:'今日の気持ちを、一言だけ書いてみよう。または、信頼できる人に話してみよう。',
+  miu:['心とからだは、切り離せないひとつのもの（心身一如）。正解はありません。ほんの少しだけ、自分の心と向き合う時間をつくってみませんか？']},
+ {s:'何もしない時間',t:'何もしない時間をつくろう',m:'7img/d6m.jpg',h:'7img/d6s.jpg',w:86,
+  who:['こんにちは。','今日は、ほんの少しの時間でいいので、「何もしない時間」をつくってみませんか？','スマホを置いて、そっと深呼吸をする。ゆっくりお茶を飲む。穏やかな景色を眺める。そんな静かな時間も、心とからだには大切な休息です。'],
+  why:['私たちの脳は、一日中たくさんの情報を受け取って、休む間もなく働き続けています。','目を閉じるとα波が増えるのは、よく知られた反応です。情報の8割を占める視覚を止めるので、脳の処理の負担が一気に下がります。','意識して「何もしない時間」をつくると、自律神経のバランスが整いやすくなり、セロトニンが働きやすい状態につながると考えられています。寝る前のスマホ時間を少し減らすことは、睡眠の質を高めることにもつながります。'],
+  ch:'目を閉じて、何もしない時間を1分、または5分程度やってみましょう。',
+  nx:['もっと深く休みたい方へ',['何もしない時間を、自然の中でゆっくり。京都と西表島で、リトリートをしています。'],'リトリートについて聞いてみる']},
+ {s:'ふれあい',t:'人に触れてもらう時間を持とう！',h:'7img/d7.jpg',w:100,full:1,hero:1,whoName:'しあわせちゃん ＆ ぬくもりちゃん',
+  who:['7日間、お疲れさまでした。','今日は、自分へのご褒美に、人に触れてもらう時間をつくってみませんか？','マッサージやエステなど、心地よいタッチは、心もからだもほっとゆるめてくれます。セルフケアももちろん大切。でも、ときにはプロの手を借りて、自分をいたわる時間を持つことも大切です。'],
+  why:['人と心地よく触れ合うと、「愛情ホルモン」と呼ばれるオキシトシンが分泌されることが知られています。','このオキシトシンは、心に安心感やぬくもりをもたらし、セロトニンの働きを助けます。人の温かい手に触れてもらう時間は、心とからだをやさしく整え、幸せを感じる力を育ててくれます。'],
+  ch:'自分へのご褒美に、人に触れてもらう時間をつくろう。背中をさすってもらうだけでもOKです。',
+  miu:['7日間お付き合いいただき、ありがとうございました。これからも、ご自身の心とからだを大切にする時間を、少しずつ増やしていただけたら嬉しいです。'],
+  nx:['続けて整えたい方へ',['人に触れてもらう心地よさを、毎日の習慣に。脳活性エステのご案内があります。','セロトニンをもっと知りたい方には、無料のオンラインセミナーもあります。'],'くわしく聞いてみる']}
+];
+var INTRO={
+ A:['診断結果は「Aタイプ」でした。','ひとまず、安心ですね。','今後も幸せホルモン「セロトニン」を意識した生活習慣を少しずつ取り入れることで、キープできる方法があります。'],
+ B:['診断結果は「Bタイプ」でした。','これ以上減らないように、幸せホルモン「セロトニン」を意識した生活習慣を少しずつ取り入れてみてください。'],
+N:['セロトニンは、毎日のちょっとした習慣で、整えていくことができます。','むずかしく考えなくて大丈夫です。できそうなものから、ひとつずつ。'],
+ C:['診断結果は「Cタイプ」でした。','長年の疲れやストレスが積み重なっているのかもしれません。でも、ご安心ください。','幸せホルモン「セロトニン」を意識した生活習慣を少しずつ取り入れることで、整っていく方法があります。']
+};
+var SUN=['カーテンを開けた','外に出た','深呼吸もした','空の明るさを感じた'];
+var FEEL=['怒り','悲しみ','不安','焦り','寂しさ','我慢','その他'];
+var BATH=['軽くなった','いつも通り','まだ重い'];
+var TOUCH=['背中をさすった・さすってもらった','握手やハグをした','人と、楽しい時間を過ごした','今日はできなかった'];
+var WD=['日','月','火','水','木','金','土'];
+/* 予約済み・おやすみの枠は、Googleスプレッドシート（ウェブ公開CSV）から読み込みます。
+   BLOCK_URL に、公開したCSVのURLを入れてください。空のままだと、すべての枠が空きとして表示されます。
+   シートのA列に、1行ずつ：'12/23 14:00'（その時間だけ埋まり）　'12/25'（その日は全部おやすみ） */
+var BLOCK_URL='';
+var BLOCKED=[];
+function pad2(n){return ('0'+n).slice(-2)}
+function normKey(v){v=String(v||'').replace(/^"|"$/g,'').trim();
+  var m=v.match(/^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?:\s+(\d{1,2}):(\d{2})(?::\d{2})?)?$/);
+  if(!m)return '';var k=(+m[2])+'/'+(+m[3]);
+  if(m[5]){var t=pad2(m[5])+':'+m[6];if(t==='17:30')t='18:00';k+=' '+t}return k}
+function loadBlocked(){if(!BLOCK_URL)return;
+  fetch(BLOCK_URL+(BLOCK_URL.indexOf('?')<0?'?':'&')+'t='+Date.now()).then(function(r){return r.text()}).then(function(t){
+    BLOCKED=t.split(/\r?\n/).map(function(l){return normKey(l.split(',')[0])}).filter(Boolean);
+    if(S.view==='book'&&!S.book.sent)render();}).catch(function(){})}
+function dkey(lab){var m=lab.match(/(\d+)月(\d+)日/);return m?m[1]+'/'+m[2]:''}
+function isBlocked(lab,t){if(t==='17:30')t='18:00';var k=dkey(lab);return BLOCKED.indexOf(k)>=0||BLOCKED.indexOf(k+' '+t)>=0}
+function dayFull(lab){return slotsFor(S.book.menu||30).every(function(t){return isBlocked(lab,t)})}
+var MENUS={30:'30分　無料相談',90:'90分　無料相談＋セミナー'},OPENAT='6:00';
+function slotsFor(m){return m===90?['11:00','14:00','17:30','20:00']:['11:00','14:00','18:00','20:00']}
+var ZOOM='オンライン',SALON='亀岡サロンでの対面';
+
+var LINE_IDS={salon:'@078ikxqn',lp:'@216qdimq'};/* salon=これまでのサロン用 / lp=LP・特典動画から登録した人用 */
+var Q=new URLSearchParams(location.search);
+var S0=load(),S=S0||{type:'N',day:1,open:1,view:'intro',seen:false,done:{},n:{},book:{cands:[],pick:'',fmt:'オンライン',menu:30,sent:false,note:''}};
+(function(){
+  var qt=(Q.get('type')||'').toUpperCase(),qf=Q.get('from')||'';
+  if(INTRO[qt])S.type=qt;else if(!S.type||!INTRO[S.type])S.type='N';
+  if(LINE_IDS[qf])S.dest=qf;
+  if(Q.get('all'))S.all=true;
+  if(!S.first)S.first=Date.now();
+  if(!S.done)S.done={};if(!S.n)S.n={};
+  save();
+})();
+function dayNo(t){var d=new Date(t-6*3600*1000);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+function calcOpen(){if(S.all)return 7;return Math.max(1,Math.min(7,dayNo(Date.now())-dayNo(S.first)+1))}
+S.open=calcOpen();
+if(!S.open){var mx=1;for(var q=1;q<=7;q++)if(S.done&&S.done[q])mx=q;S.open=mx;}
+if(S.seen===undefined){S.seen=false;S.view='intro';}
+if(S.seen&&S.view!=='intro'){S.view='day';S.day=S.open;}
+if(Q.get('go')==='book'){S.view='book';S.seen=true;}
+if(S.book&&S.book.cands&&!S.book.menu)S.book.menu=30;
+if(!S.book||!S.book.cands){S.book={cands:[],pick:'',fmt:'オンライン',sent:false,note:''};}
+var app=document.getElementById('app');
+var timers=[],AC=null,rhy={on:false,i:0},tm={left:60,run:false};
+
+function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function note(d){if(!S.n[d])S.n[d]={};return S.n[d]}
+function clearTimers(){timers.forEach(clearInterval);timers=[];rhy.on=false;tm.run=false}
+function beep(f){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.12)}catch(e){}}
+function doneCount(){var c=0;for(var i=1;i<=7;i++)if(S.done[i])c++;return c}
+function mmss(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function paras(a){return a.map(function(t){return typeof t==='string'?'<p>'+esc(t)+'</p>':'<ul>'+t.list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}).join('')}
+
+function chips(key,list,multi){
+  var cur=note(S.day)[key];
+  return '<div class="chips">'+list.map(function(v){
+    var on=multi?(cur||[]).indexOf(v)>=0:cur===v;
+    return '<button class="chip'+(on?' on':'')+'" data-act="chip" data-k="'+key+'" data-m="'+(multi?1:0)+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';
+  }).join('')+'</div>';
+}
+
+function toolHTML(d){
+  var n=note(d);
+  if(d===1)return '<h3>どれができましたか？</h3><p class="sub">当てはまるものを選んでください。</p>'+chips('sun',SUN,true);
+  if(d===2)return '<h3>リズムに合わせて動いてみる</h3><p class="sub">「いち、に」に合わせて、足踏みや腕振りをしてみましょう。</p><button class="big" id="rhy" data-act="rhy" aria-label="リズムを鳴らす"><span class="word" id="rhyW">いち</span></button><button class="btn" id="rhyBtn" data-act="rhy">リズムをはじめる</button>';
+  if(d===3){var c=n.chew||0;return '<h3>30回、数えてみる</h3><p class="sub">一口噛むごとに、まるをタップしてください。</p><p class="sub">もちろんタップをしなくても、自分で数えるだけでもいいですよ。</p><button class="big" id="chew" data-act="chew" aria-label="噛んだ回数を1つ増やす"><span class="num" id="chewN">'+c+'</span><span class="unit">/ 30回</span></button><div id="chewMsg">'+(c>=30?'<div class="ok">30回、できました。</div>':'')+'</div><button class="link" data-act="chewreset">数え直す</button>';}
+  if(d===4)return '<h3>入った後の、からだの感じは？</h3>'+chips('bath',BATH,false);
+  if(d===5)return '<h3>今いちばん多い気持ちは？</h3><p class="sub">いくつ選んでもかまいません。</p>'+chips('feel',FEEL,true)+'<h3 style="margin-top:16px">ひとこと書いてみる（書かなくてもOK）</h3><textarea id="memo" placeholder="今の気持ちを、そのまま。">'+esc(n.memo||'')+'</textarea>';
+  if(d===6)return '<h3>何もしない時間をとる</h3><p class="sub" id="tmSub">はじめると画面が暗くなります。目を閉じて、静かに過ごしましょう。</p><div class="big" id="tmBig"><span class="num" id="tmNum">'+(n.timer?'済':'休む')+'</span><span class="unit">'+(n.timer?'できました':'1分でも5分でも')+'</span></div><div id="tmGo"><button class="btn" data-act="tm" data-s="60">1分をはじめる</button><button class="btn alt" style="margin-top:10px" data-act="tm" data-s="300">5分をはじめる</button></div><button class="btn alt" id="tmStop" data-act="tmstop" style="display:none">とめる</button><button class="link" data-act="tm" data-s="5">試作版：5秒で試す</button>';
+  if(d===7)return '<h3>今日のふれあいは？</h3><p class="sub">当てはまるものを選んでください。</p>'+chips('touch',TOUCH,true);
+  return '';
+}
+
+function dayCard(d){
+  var D=DAYS[d-1],h='';
+  h+='<section class="card"><p class="label">'+d+'日目 ／ 7日間</p><h2>'+esc(D.t)+'</h2>';
+  if(d===1){h+='<div class="intro"><p class="label">'+(S.type==='N'?'ご登録いただき、ありがとうございます。':'診断を受けていただき、ありがとうございました。')+'</p>'+INTRO[S.type].map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<p>今日から7日間、無理なく続けられる小さな習慣を一緒に始めていきましょう。肩の力を抜いて、楽しみながら読み進めていただけたら嬉しいです。</p></div>';}
+  if(D.h)h+='<img class="hero'+(D.full?' full':'')+'" src="'+D.h+'" style="width:'+D.w+'%" alt="">';
+  h+='<div class="blk sh"><div class="who">'+(D.m?'<img src="'+D.m+'" alt="しあわせちゃん">':'')+'<b>'+(D.whoName||'しあわせちゃん')+'より</b></div>'+paras(D.who)+'</div>';
+  if(D.rc)h+='<div class="blk rc"><h3>'+esc(D.rc[0])+'</h3><ul>'+D.rc[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="blk why"><h3>なぜこれが大切なの？</h3>'+paras(D.why)+'</div>';
+  h+='<div class="blk ch"><h3>今日のチャレンジ</h3><p>'+esc(D.ch)+'</p>'+(D.warn?'<p class="warn">'+esc(D.warn)+'</p>':'')+'</div>';
+  if(D.miu)h+='<div class="blk miu"><h3>みうより</h3>'+paras(D.miu)+'</div>';
+  if(D.nx)h+='<div class="blk nx"><h3>'+esc(D.nx[0])+'</h3>'+paras(D.nx[1])+'<button class="btn alt" data-act="book">'+esc(D.nx[2])+'</button></div>';
+  h+='</section>';
+  return h;
+}
+
+function dayHTML(){
+  var d=S.day,h='';
+  h+=demoBar();
+  h+='<header class="top"><div class="toprow"><div class="brand">なごみ</div><button class="help" data-act="intro">使い方</button></div><h1>セロトニンの分泌を助ける7つの習慣</h1><span class="badge">診断結果　'+S.type+'タイプ</span></header>';
+  h+='<div class="stamps">';
+  for(var i=1;i<=7;i++)h+='<button class="st'+(S.done[i]?' done':'')+(i>S.open?' lock':'')+(i===d?' cur':'')+'" data-act="go" data-d="'+i+'" aria-label="'+i+'日目'+(S.done[i]?'（やってみた）':'')+(i>S.open?'（まだ開きません）':'')+'">'+i+'</button>';
+  h+='</div><p class="legend">緑＝やってみた日　橙のふち＝いま見ている日　点線＝まだ開かない日</p>';
+  if(d>S.open){
+    h+='<section class="card"><p class="label">'+d+'日目 ／ 7日間</p><h2>この日は、まだ開きません</h2><p>'+d+'日目は、その日の朝'+OPENAT+'に開きます。</p><p>先を急がず、1日ずつ、ゆっくり進めましょう。</p></section>';
+    h+='<button class="btn" data-act="go" data-d="'+S.open+'">'+S.open+'日目に戻る</button>';
+    return h;
+  }
+  h+=dayCard(d);
+  h+='<section class="card tool" id="tool">'+toolHTML(d)+'</section>';
+  if(S.done[d]){
+    h+='<div class="ok">'+(d<7?'今日の分、おつかれさまでした。できなかった日があっても大丈夫。気づいた日から、続きをどうぞ。':'7日間、おつかれさまでした。')+'</div>';
+    if(d<7&&d+1>S.open)h+='<div class="ok">'+(d+1)+'日目は、明日の朝'+OPENAT+'に開きます。</div>';
+    else h+=(d<7?'<button class="btn" data-act="go" data-d="'+(d+1)+'">'+(d+1)+'日目「'+esc(DAYS[d].s)+'」へ</button>':'<button class="btn" data-act="summary">7日間の記録を見る</button>');
+    h+='<button class="link" data-act="undone">やってみたを取り消す</button>';
+  }else{
+    h+='<button class="btn" data-act="done">今日はやってみた</button>';
+  }
+  h+='<button class="btn alt" data-act="summary">7日間の記録と無料相談へ</button>';
+  return h;
+}
+
+function demoBar(){return ''}
+
+function recText(d){
+  var n=S.n[d]||{},t='';
+  if(d===1)t=(n.sun&&n.sun.length)?n.sun.join('、'):'';
+  if(d===2)t=n.rhythm?'リズム運動をした':'';
+  if(d===3)t=n.chew?n.chew+'回、数えた':'';
+  if(d===4)t=n.bath?'からだの感じ：'+n.bath:'';
+  if(d===5)t=((n.feel&&n.feel.length)?'気持ち：'+n.feel.join('、'):'')+(n.memo?(((n.feel&&n.feel.length)?'\n':'')+'ひとこと：'+n.memo):'');
+  if(d===6)t=n.timer?'何もしない時間をつくった':'';
+  if(d===7)t=(n.touch&&n.touch.length)?n.touch.join('、'):'';
+  return t;
+}
+
+function dateChips(){
+  var out=[],base=new Date();
+  for(var i=1;i<=10;i++){var x=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);
+    var lab=(x.getMonth()+1)+'月'+x.getDate()+'日（'+WD[x.getDay()]+'）';
+    var on=S.book.pick===lab;
+    var full=dayFull(lab);
+    out.push('<button class="chip'+(on?' on':'')+(full?' off':'')+'" data-act="pick" data-v="'+lab+'"'+(full?' disabled':'')+' aria-pressed="'+on+'">'+lab+(full?'<br><small>満席</small>':'')+'</button>');}
+  return '<div class="chips">'+out.join('')+'</div>';
+}
+function lineDest(){return LINE_IDS[S.dest]?S.dest:'salon'}
+function buildMsg(){var b=S.book;return '【無料相談の申し込み】\nメニュー：'+MENUS[b.menu||30]+'\nご希望の形：'+b.fmt+'\n'+b.cands.map(function(c,i){return '第'+(i+1)+'希望：'+c.d+'　'+c.t+'〜'}).join('\n')+'\nよろしくお願いします。'}
+function hasNight(){return S.book.cands.some(function(c){return c.t==='20:00'})}
+
+function summaryHTML(){
+  var h=demoBar();
+  h+='<header class="top"><div class="toprow"><div class="brand">なごみ</div><button class="help" data-act="intro">使い方</button></div><h1>7日間の記録</h1></header>';
+  h+='<div class="stamps">';
+  for(var i=1;i<=7;i++)h+='<button class="st'+(S.done[i]?' done':'')+(i>S.open?' lock':'')+'" data-act="go" data-d="'+i+'" aria-label="'+i+'日目">'+i+'</button>';
+  h+='</div><p class="legend">やってみた日：'+doneCount()+' ／ 7日</p>';
+  if(S.open>=7)h+='<div class="ok">7日間が終わったあとも、いつでも1日目から読み返せます。記録も残っています。上の数字をタップしてください。</div>';
+  h+='<section class="card">';
+  for(var d=1;d<=7;d++){var r=recText(d);
+    h+='<div class="rec"><b>'+d+'日目　'+esc(DAYS[d-1].s)+'</b>'+(r?esc(r).replace(/\n/g,'<br>'):'<span style="color:var(--ink2)">'+(S.done[d]?'記録はなし':'まだ')+'</span>')+'</div>';}
+  h+='</section>';
+  h+='<button class="btn" data-act="book">無料相談のお申し込みへ</button>';
+  h+='<button class="btn alt" data-act="back">習慣のページに戻る</button>';
+  return h;
+}
+
+function bookHTML(){
+  var h=demoBar();
+  h+='<header class="top"><div class="toprow"><div class="brand">なごみ</div><button class="help" data-act="intro">使い方</button></div><h1>無料相談のお申し込み</h1></header>';
+  if(S.book.sent){
+    var msg=buildMsg(),url='https://line.me/R/oaMessage/'+LINE_IDS[lineDest()]+'/?'+encodeURIComponent(msg);
+    h+='<section class="card"><h2>あと1つです。LINEで送ってください</h2><p>まだ、申し込みは完了していません。下のボタンを押すと、LINEのトーク画面が開きます。<b>送信ボタンを押すと、申し込み完了です。</b></p>'
+     +'<a class="btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+url+'">LINEで送る</a>'
+     +'<div class="blk why"><h3>LINEに入る文</h3><p style="white-space:pre-line">'+esc(msg)+'</p></div>'
+     +'<p>確定のご連絡は、LINEのトークでお送りします。</p><button class="link" data-act="rebook">日程を選び直す</button></section>';
+    return h;
+  }
+  h+='<section class="card"><p class="label">7日間の習慣配信、お付き合いいただきありがとうございました。</p><h2>気づきを、一緒に整理してみませんか</h2><p class="lead">一つでも気づきがあれば、変わるきっかけになります。</p><p class="only">無料相談も、セミナーも、女性限定です。</p>'
+   +'<div class="plan"><b><span class="pn">1</span>30分　無料相談</b><ul><li>7日間の記録を見ながら、気づきを整理</li><li>あなたに合わせてお話し</li><li>マンツーマンで安心</li><li>リトリートや脳活性エステのご相談も、できます</li></ul></div>'
+   +'<div class="plan"><b><span class="pn">2</span>90分　相談＋セミナー</b><ul><li>どちらも無料です</li><li>セロトニンのことから、今日からできる習慣まで</li><li class="star">背中をさするだけの、簡単な方法<small>大切な方やご家族に、してあげられます</small></li></ul></div>'
+   +'<div class="plan"><b><span class="pn">3</span>えらべる場所</b><ul><li>オンラインで、ご自宅から</li><li>亀岡サロンで、対面</li></ul></div>'
+   +'<p class="vow">無理な勧誘は、いたしません。</p></section>';
+  var bk=S.book,salon=bk.fmt===SALON,night=hasNight();
+  h+='<section class="card tool"><h3>1　メニューをえらびます</h3><div class="chips">'+[30,90].map(function(m){var on=bk.menu===m;return '<button class="chip'+(on?' on':'')+'" data-act="menu" data-v="'+m+'" aria-pressed="'+on+'">'+MENUS[m]+'<br><small>'+(m===30?'いまの状態をお話しして、整理します':'セロトニンのことも、くわしくお話しします')+'</small></button>'}).join('')+'</div>';
+  h+='<h3 style="margin-top:16px">2　相談の形をえらびます</h3><div class="chips">'+[ZOOM,SALON].map(function(t){var dis=(t===SALON&&night),on=bk.fmt===t;return '<button class="chip'+(on?' on':'')+(dis?' off':'')+'" data-act="fmt" data-v="'+t+'"'+(dis?' disabled':'')+' aria-pressed="'+on+'">'+t+'</button>'}).join('')+'</div>';
+  h+='<p class="sub" style="margin-top:8px">'+'亀岡サロンは19時までです。20:00は、オンラインだけになります。'+(night?'いま20:00をえらんでいるので、サロンはえらべません。サロンにする場合は、20:00をはずしてください。':'')+'</p>';
+  if(bk.note)h+='<div class="ok">'+esc(bk.note)+'</div>';
+  h+='<h3 style="margin-top:16px">3　日にちをえらびます</h3>'+dateChips();
+  h+='<h3 style="margin-top:16px">4　はじまる時間をえらびます（'+bk.menu+'分）</h3>';
+  if(!bk.pick)h+='<p class="sub">先に、日にちをえらんでください。</p>';
+  h+='<div class="chips">'+slotsFor(bk.menu).map(function(t){var bl=bk.pick&&isBlocked(bk.pick,t),dis=!bk.pick||bl||(t==='20:00'&&salon),on=bk.cands.some(function(c){return c.d===bk.pick&&c.t===t});return '<button class="chip'+(on?' on':'')+(dis?' off':'')+'" data-act="slot" data-v="'+t+'"'+(dis?' disabled':'')+' aria-pressed="'+on+'">'+t+(bl?'<br><small>予約済み</small>':(t==='20:00'?'<br><small>オンラインのみ</small>':''))+'</button>'}).join('')+'</div></section>';
+  h+='<section class="card"><h3 style="font-size:24px;margin:0 0 6px">えらんだ日時（3つまで）</h3>'+(bk.cands.length?bk.cands.map(function(c,i){return '<div class="cand"><span>'+esc(c.d)+'　'+c.t+'〜</span><button class="mini" data-act="rmc" data-i="'+i+'">はずす</button></div>'}).join(''):'<p>まだ、えらんでいません。</p>')+'</section>';
+  h+='<button class="btn" data-act="send"'+(bk.cands.length?'':' disabled')+'>'+(bk.cands.length?'この内容で申し込む':'日にちと時間を、1つ以上えらんでください')+'</button>';
+  h+='<button class="btn alt" data-act="summary">7日間の記録に戻る</button>';
+  return h;
+}
+
+function introHTML(){
+  var steps=[
+    ['毎日、小さな習慣がひとつ開きます','はじめて開いた日が1日目です。次の日の朝6:00から、1日ずつ増えていきます。'],
+    ['読んで、やってみたら「やってみた」を押します','できなくても大丈夫です。押さなくても、次の日は開きます。'],
+    ['忘れても大丈夫です','過ぎた日は、いつでも読み返せます。先の日は、その日の朝6:00に開きます。'],
+    ['7日たったら、ふり返りを','7日間の記録を見ながら、30分の無料相談も選べます。']
+  ];
+  var h=demoBar();
+  h+='<header class="top"><div class="brand">なごみ</div><h1>セロトニンの分泌を助ける7つの習慣</h1></header>';
+  h+='<section class="card"><p class="label">はじめに</p><h2>使い方は、4つだけです</h2>';
+  steps.forEach(function(s,i){h+='<div class="step"><span class="no">'+(i+1)+'</span><div><b>'+s[0]+'</b><br>'+s[1]+'</div></div>';});
+  h+='</section><div class="ok">毎朝6:00に、次の習慣が開きます。LINEのメニュー「今日の習慣」から、いつでも開けます。</div>';
+  h+='<button class="btn" data-act="start">'+(S.seen?'今日の習慣にもどる':'1日目をはじめる')+'</button>';
+  return h;
+}
+
+function render(top){
+  clearTimers();S.open=calcOpen();
+  if(S.book.fmt!==ZOOM&&S.book.fmt!==SALON)S.book.fmt=ZOOM;
+  app.innerHTML=S.view==='intro'?introHTML():(S.view==='summary'?summaryHTML():(S.view==='book'?bookHTML():dayHTML()));
+  if(top)window.scrollTo(0,0);
+}
+
+/* tools */
+function rhyTick(){
+  rhy.i++;var w=document.getElementById('rhyW'),c=document.getElementById('rhy');if(!w)return;
+  w.textContent=rhy.i%2?'いち':'に';c.classList.toggle('on',rhy.i%2===1);beep(rhy.i%2?660:520);
+}
+function rhyToggle(){
+  var b=document.getElementById('rhyBtn');
+  if(rhy.on){clearTimers();b.textContent='リズムをはじめる';var c=document.getElementById('rhy');if(c)c.classList.remove('on');return}
+  rhy.on=true;rhy.i=0;note(2).rhythm=true;save();b.textContent='とめる';rhyTick();timers.push(setInterval(rhyTick,700));
+}
+function chewTap(){
+  var n=note(3);n.chew=Math.min(30,(n.chew||0)+1);save();
+  document.getElementById('chewN').textContent=n.chew;
+  if(n.chew>=30)document.getElementById('chewMsg').innerHTML='<div class="ok">30回、できました。</div>';
+}
+function tmStart(sec){
+  if(tm.run)return;
+  tm.run=true;tm.left=sec;
+  var t=document.getElementById('tool'),num=document.getElementById('tmNum'),unit=document.querySelector('#tmBig .unit'),go=document.getElementById('tmGo'),stop=document.getElementById('tmStop'),sub=document.getElementById('tmSub');
+  t.classList.add('dark');sub.textContent='目を閉じて、何もせず、静かに過ごしましょう。';go.style.display='none';stop.style.display='block';num.textContent=mmss(sec);num.style.fontSize='56px';unit.textContent='のこり';
+  timers.push(setInterval(function(){
+    tm.left--;num.textContent=mmss(Math.max(tm.left,0));
+    if(tm.left<=0){clearTimers();note(6).timer=true;save();beep(520);t.classList.remove('dark');sub.textContent='おつかれさまでした。脳もひと休みできました。';num.style.fontSize='';num.textContent='済';unit.textContent='できました';go.style.display='block';stop.style.display='none';}
+  },1000));
+}
+
+/* events */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.getAttribute('data-act');
+  if(a==='type'){S.type=b.getAttribute('data-t');save();render();}
+  else if(a==='start'){if(!S.seen)S.day=1;S.seen=true;S.view='day';save();render(true);}
+  else if(a==='intro'){S.view='intro';save();render(true);}
+  else if(a==='next'){S.open=Math.min(7,S.open+1);S.day=S.open;S.view='day';save();render(true);}
+  else if(a==='dest'){S.dest=b.getAttribute('data-v');save();render();}
+  else if(a==='reset'){S={type:S.type,day:1,open:1,view:'day',seen:true,done:{},n:{},book:{cands:[],pick:'',fmt:'オンライン',menu:30,sent:false,note:''}};save();render(true);}
+  else if(a==='go'){S.day=+b.getAttribute('data-d');S.view='day';save();render(true);}
+  else if(a==='done'){S.done[S.day]=true;save();render();}
+  else if(a==='undone'){delete S.done[S.day];save();render();}
+  else if(a==='book'){S.view='book';save();render(true);}
+  else if(a==='summary'){S.view='summary';save();render(true);}
+  else if(a==='back'){S.view='day';save();render(true);}
+  else if(a==='chip'){
+    var k=b.getAttribute('data-k'),v=b.getAttribute('data-v'),n=note(S.day);
+    if(b.getAttribute('data-m')==='1'){n[k]=n[k]||[];var i=n[k].indexOf(v);if(i>=0)n[k].splice(i,1);else n[k].push(v);}
+    else n[k]=(n[k]===v?null:v);
+    save();render();
+  }
+  else if(a==='rhy')rhyToggle();
+  else if(a==='chew')chewTap();
+  else if(a==='chewreset'){note(3).chew=0;save();render();}
+  else if(a==='tm')tmStart(+b.getAttribute('data-s'));
+  else if(a==='tmstop'){clearTimers();render();}
+  else if(a==='pick'){S.book.pick=b.getAttribute('data-v');save();render();}
+  else if(a==='slot'){var tt=b.getAttribute('data-v'),cs=S.book.cands,k=-1;cs.forEach(function(c,ii){if(c.d===S.book.pick&&c.t===tt)k=ii;});if(k>=0)cs.splice(k,1);else if(cs.length<3)cs.push({d:S.book.pick,t:tt});S.book.note='';save();render();}
+  else if(a==='rmc'){S.book.cands.splice(+b.getAttribute('data-i'),1);S.book.note='';save();render();}
+  else if(a==='menu'){var mv=+b.getAttribute('data-v');S.book.menu=mv;S.book.note='';S.book.cands.forEach(function(c){if(mv===90&&c.t==='18:00')c.t='17:30';if(mv===30&&c.t==='17:30')c.t='18:00';});save();render();}
+  else if(a==='fmt'){S.book.fmt=b.getAttribute('data-v');S.book.note='';if(S.book.fmt===SALON){var n0=S.book.cands.length;S.book.cands=S.book.cands.filter(function(c){return c.t!=='20:00'});if(S.book.cands.length<n0)S.book.note='20:00はオンラインのみなので、はずしました。';}save();render();}
+  else if(a==='send'){if(S.book.cands.length){S.book.sent=true;save();render(true);}}
+  else if(a==='rebook'){S.book.sent=false;save();render(true);}
+});
+document.addEventListener('input',function(e){if(e.target.id==='memo'){note(5).memo=e.target.value;save();}});
+
+render();
+loadBlocked();
+})();
+</script>
+</body>
+</html>
