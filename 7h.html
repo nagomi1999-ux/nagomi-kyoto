@@ -199,12 +199,13 @@ var ZOOM='オンライン',SALON='亀岡サロンでの対面';
 
 var LINE_IDS={salon:'@078ikxqn',lp:'@216qdimq'};/* salon=これまでのサロン用 / lp=LP・特典動画から登録した人用 */
 var Q=new URLSearchParams(location.search);
+if(Q.get('reset')){try{localStorage.removeItem('nagomi7-v1')}catch(e){}}
 var S0=load(),S=S0||{type:'N',day:1,open:1,view:'intro',seen:false,done:{},n:{},book:{cands:[],pick:'',fmt:'オンライン',menu:30,sent:false,note:''}};
 (function(){
   var qt=(Q.get('type')||'').toUpperCase(),qf=Q.get('from')||'';
-  if(INTRO[qt])S.type=qt;else if(!S.type||!INTRO[S.type])S.type='N';
+  S.type='N';
   if(LINE_IDS[qf])S.dest=qf;
-  if(Q.get('all'))S.all=true;
+  if(Q.get('all')==='0')S.all=false;else if(Q.get('all'))S.all=true;
   if(!S.first)S.first=Date.now();
   if(!S.done)S.done={};if(!S.n)S.n={};
   save();
@@ -254,7 +255,7 @@ function toolHTML(d){
 function dayCard(d){
   var D=DAYS[d-1],h='';
   h+='<section class="card"><p class="label">'+d+'日目 ／ 7日間</p><h2>'+esc(D.t)+'</h2>';
-  if(d===1){h+='<div class="intro"><p class="label">'+(S.type==='N'?'ご登録いただき、ありがとうございます。':'診断を受けていただき、ありがとうございました。')+'</p>'+INTRO[S.type].map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<p>今日から7日間、無理なく続けられる小さな習慣を一緒に始めていきましょう。肩の力を抜いて、楽しみながら読み進めていただけたら嬉しいです。</p></div>';}
+  if(d===1){h+='<div class="intro"><p class="label">7日間の習慣へ、ようこそ。</p>'+INTRO[S.type].map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<p>今日から7日間、無理なく続けられる小さな習慣を一緒に始めていきましょう。肩の力を抜いて、楽しみながら読み進めていただけたら嬉しいです。</p></div>';}
   if(D.h)h+='<img class="hero'+(D.full?' full':'')+'" src="'+D.h+'" style="width:'+D.w+'%" alt="">';
   h+='<div class="blk sh"><div class="who">'+(D.m?'<img src="'+D.m+'" alt="しあわせちゃん">':'')+'<b>'+(D.whoName||'しあわせちゃん')+'より</b></div>'+paras(D.who)+'</div>';
   if(D.rc)h+='<div class="blk rc"><h3>'+esc(D.rc[0])+'</h3><ul>'+D.rc[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
@@ -269,7 +270,7 @@ function dayCard(d){
 function dayHTML(){
   var d=S.day,h='';
   h+=demoBar();
-  h+='<header class="top"><div class="toprow"><div class="brand">なごみ</div><button class="help" data-act="intro">使い方</button></div><h1>セロトニンの分泌を助ける7つの習慣</h1><span class="badge">診断結果　'+S.type+'タイプ</span></header>';
+  h+='<header class="top"><div class="toprow"><div class="brand">なごみ</div><button class="help" data-act="intro">使い方</button></div><h1>セロトニンの分泌を助ける7つの習慣</h1></header>';
   h+='<div class="stamps">';
   for(var i=1;i<=7;i++)h+='<button class="st'+(S.done[i]?' done':'')+(i>S.open?' lock':'')+(i===d?' cur':'')+'" data-act="go" data-d="'+i+'" aria-label="'+i+'日目'+(S.done[i]?'（やってみた）':'')+(i>S.open?'（まだ開きません）':'')+'">'+i+'</button>';
   h+='</div><p class="legend">緑＝やってみた日　橙のふち＝いま見ている日　点線＝まだ開かない日</p>';
