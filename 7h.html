@@ -194,9 +194,10 @@ function loadBlocked(){if(!BLOCK_URL)return;
     if(S.view==='book'&&!S.book.sent)render();}).catch(function(){})}
 function dkey(lab){var m=lab.match(/(\d+)月(\d+)日/);return m?m[1]+'/'+m[2]:''}
 function isBlocked(lab,t){if(t==='17:30')t='18:00';var k=dkey(lab);return BLOCKED.indexOf(k)>=0||BLOCKED.indexOf(k+' '+t)>=0}
+function dayOff(lab){return BLOCKED.indexOf(dkey(lab))>=0}
 function dayFull(lab){return slotsFor(S.book.menu||30).every(function(t){return isBlocked(lab,t)})}
 var MENUS={30:'30分　無料相談',90:'90分　無料相談＋セミナー'},OPENAT='6:00';
-function slotsFor(m){return m===90?['11:00','14:00','17:30','20:00']:['11:00','14:00','18:00','20:00']}
+function slotsFor(m){return ['11:00','14:00','17:30','20:00']}
 var ZOOM='オンライン',SALON='亀岡サロンでの対面';
 
 var LINE_IDS={salon:'@078ikxqn',lp:'@216qdimq'};/* salon=これまでのサロン用 / lp=LP・特典動画から登録した人用 */
@@ -316,7 +317,7 @@ function dateChips(){
     var lab=(x.getMonth()+1)+'月'+x.getDate()+'日（'+WD[x.getDay()]+'）';
     var on=S.book.pick===lab;
     var full=dayFull(lab);
-    out.push('<button class="chip'+(on?' on':'')+(full?' off':'')+'" data-act="pick" data-v="'+lab+'"'+(full?' disabled':'')+' aria-pressed="'+on+'">'+lab+(full?'<br><small>満席</small>':'')+'</button>');}
+    out.push('<button class="chip'+(on?' on':'')+(full?' off':'')+'" data-act="pick" data-v="'+lab+'"'+(full?' disabled':'')+' aria-pressed="'+on+'">'+lab+(full?'<br><small>'+(dayOff(lab)?'予約不可':'満席')+'</small>':'')+'</button>');}
   return '<div class="chips">'+out.join('')+'</div>';
 }
 function lineDest(){return LINE_IDS[S.dest]?S.dest:'salon'}
@@ -449,7 +450,7 @@ document.addEventListener('click',function(e){
   else if(a==='pick'){S.book.pick=b.getAttribute('data-v');save();render();}
   else if(a==='slot'){var tt=b.getAttribute('data-v'),cs=S.book.cands,k=-1;cs.forEach(function(c,ii){if(c.d===S.book.pick&&c.t===tt)k=ii;});if(k>=0)cs.splice(k,1);else if(cs.length<3)cs.push({d:S.book.pick,t:tt});S.book.note='';save();render();}
   else if(a==='rmc'){S.book.cands.splice(+b.getAttribute('data-i'),1);S.book.note='';save();render();}
-  else if(a==='menu'){var mv=+b.getAttribute('data-v');S.book.menu=mv;S.book.note='';S.book.cands.forEach(function(c){if(mv===90&&c.t==='18:00')c.t='17:30';if(mv===30&&c.t==='17:30')c.t='18:00';});save();render();}
+  else if(a==='menu'){var mv=+b.getAttribute('data-v');S.book.menu=mv;S.book.note='';save();render();}
   else if(a==='fmt'){S.book.fmt=b.getAttribute('data-v');S.book.note='';if(S.book.fmt===SALON){var n0=S.book.cands.length;S.book.cands=S.book.cands.filter(function(c){return c.t!=='20:00'});if(S.book.cands.length<n0)S.book.note='20:00はオンラインのみなので、はずしました。';}save();render();}
   else if(a==='send'){if(S.book.cands.length>=2){S.book.sent=true;save();render(true);}}
   else if(a==='rebook'){S.book.sent=false;save();render(true);}
