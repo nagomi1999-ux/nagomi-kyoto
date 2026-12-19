@@ -181,7 +181,7 @@ var WD=['日','月','火','水','木','金','土'];
 /* 予約済み・おやすみの枠は、Googleスプレッドシート（ウェブ公開CSV）から読み込みます。
    BLOCK_URL に、公開したCSVのURLを入れてください。空のままだと、すべての枠が空きとして表示されます。
    シートのA列に、1行ずつ：'12/23 14:00'（その時間だけ埋まり）　'12/25'（その日は全部おやすみ） */
-var BLOCK_URL='';
+var BLOCK_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-7qLSKC6swih0aKd1c2xvWTM4NgRzV0yLDZFg8XfLFrFAy5Ha-1yQBoIa_hhi8JLC2rkwIQUyTZJf/pub?gid=0&single=true&output=csv';
 var BLOCKED=[];
 function pad2(n){return ('0'+n).slice(-2)}
 function normKey(v){v=String(v||'').replace(/^"|"$/g,'').trim();
