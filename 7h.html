@@ -279,6 +279,7 @@ function dayHTML(){
   if(d>S.open){
     h+='<section class="card"><p class="label">'+d+'日目 ／ 7日間</p><h2>この日は、まだ開きません</h2><p>'+d+'日目は、その日の朝'+OPENAT+'に開きます。</p><p>先を急がず、1日ずつ、ゆっくり進めましょう。</p></section>';
     h+='<button class="btn" data-act="go" data-d="'+S.open+'">'+S.open+'日目に戻る</button>';
+    h+='<section class="card"><p>7日間を待たずに、いますぐ話してみたい方は、こちらからどうぞ。</p><button class="btn alt" data-act="book">無料相談のお申し込みへ</button></section>';
     return h;
   }
   h+=dayCard(d);
@@ -349,22 +350,22 @@ function bookHTML(){
      +'<p>確定のご連絡は、LINEのトークでお送りします。</p><button class="link" data-act="rebook">日程を選び直す</button></section>';
     return h;
   }
-  h+='<section class="card"><p class="label">7日間の習慣配信、お付き合いいただきありがとうございました。</p><h2>気づきを、一緒に整理してみませんか</h2><p class="lead">一つでも気づきがあれば、変わるきっかけになります。</p><p class="only">無料相談も、セミナーも、女性限定です。</p>'
-   +'<div class="plan"><b><span class="pn">1</span>30分　無料相談</b><ul><li>7日間の記録を見ながら、気づきを整理</li><li>あなたに合わせてお話し</li><li>マンツーマンで安心</li><li>リトリートや脳活性エステのご相談も、できます</li></ul></div>'
-   +'<div class="plan"><b><span class="pn">2</span>90分　相談＋セミナー</b><ul><li>どちらも無料です</li><li>セロトニンのことから、今日からできる習慣まで</li><li class="star">背中をさするだけの、簡単な方法<small>大切な方やご家族に、してあげられます</small></li></ul></div>'
-   +'<div class="plan"><b><span class="pn">3</span>えらべる場所</b><ul><li>オンラインで、ご自宅から</li><li>亀岡サロンで、対面</li></ul></div>'
-   +'<p class="vow">無理な勧誘は、いたしません。</p></section>';
+  h+='<section class="card"><p class="label">ご興味をもっていただき、ありがとうございます。</p><h2>気づきを、一緒に整理してみませんか</h2><p class="lead">一つでも気づきがあれば、変わるきっかけになります。</p><p class="only">無料相談も、セミナーも、マンツーマンで女性限定です。</p>'
+   +'<div class="plan"><b><span class="pn">1</span>30分　無料相談</b><ul><li>いまの状態や、7日間の記録を見ながら、気づきを整理</li><li>今日からできる習慣を、あなたに合わせて</li><li>脳活性エステやリトリートの、不安や疑問もどうぞ</li></ul></div>'
+   +'<div class="plan"><b><span class="pn">2</span>90分　相談＋セミナー</b><ul><li>どちらも無料です</li><li>セロトニンのことを、もっと詳しく、深く</li><li>からだと心が整うしくみ</li><li>脳活性エステやリトリートも、くわしくご説明します</li><li class="star">背中をさするだけの、簡単な方法<small>大切な方やご家族に、してあげられます</small></li></ul></div>'
+   +'<div class="plan"><b><span class="pn">3</span>選べる場所</b><ul><li>オンラインで、ご自宅から</li><li>亀岡サロンで、対面</li></ul></div>'
+   +'<p class="vow">無理な勧誘は、いたしません。<br>ご安心ください。</p></section>';
   var bk=S.book,salon=bk.fmt===SALON,night=hasNight();
-  h+='<section class="card tool"><h3>1　メニューをえらびます</h3><div class="chips">'+[30,90].map(function(m){var on=bk.menu===m;return '<button class="chip'+(on?' on':'')+'" data-act="menu" data-v="'+m+'" aria-pressed="'+on+'">'+MENUS[m]+'<br><small>'+(m===30?'いまの状態をお話しして、整理します':'セロトニンのことも、くわしくお話しします')+'</small></button>'}).join('')+'</div>';
-  h+='<h3 style="margin-top:16px">2　相談の形をえらびます</h3><div class="chips">'+[ZOOM,SALON].map(function(t){var dis=(t===SALON&&night),on=bk.fmt===t;return '<button class="chip'+(on?' on':'')+(dis?' off':'')+'" data-act="fmt" data-v="'+t+'"'+(dis?' disabled':'')+' aria-pressed="'+on+'">'+t+'</button>'}).join('')+'</div>';
-  h+='<p class="sub" style="margin-top:8px">'+'亀岡サロンは19時までです。20:00は、オンラインだけになります。'+(night?'いま20:00をえらんでいるので、サロンはえらべません。サロンにする場合は、20:00をはずしてください。':'')+'</p>';
+  h+='<section class="card tool"><h3>1　メニューを選びます</h3><div class="chips">'+[30,90].map(function(m){var on=bk.menu===m;return '<button class="chip'+(on?' on':'')+'" data-act="menu" data-v="'+m+'" aria-pressed="'+on+'">'+MENUS[m]+'<br><small>'+(m===30?'いまの状態をお話しして、整理します':'セロトニンのことも、くわしくお話しします')+'</small></button>'}).join('')+'</div>';
+  h+='<h3 style="margin-top:16px">2　相談の形を選びます</h3><div class="chips">'+[ZOOM,SALON].map(function(t){var dis=(t===SALON&&night),on=bk.fmt===t;return '<button class="chip'+(on?' on':'')+(dis?' off':'')+'" data-act="fmt" data-v="'+t+'"'+(dis?' disabled':'')+' aria-pressed="'+on+'">'+t+'</button>'}).join('')+'</div>';
+  h+='<p class="sub" style="margin-top:8px">'+'亀岡サロンは19時までです。20:00は、オンラインだけになります。'+(night?'いま20:00を選んでいるので、サロンは選べません。サロンにする場合は、20:00をはずしてください。':'')+'</p>';
   if(bk.note)h+='<div class="ok">'+esc(bk.note)+'</div>';
-  h+='<h3 style="margin-top:16px">3　日にちをえらびます</h3>'+dateChips();
-  h+='<h3 style="margin-top:16px">4　はじまる時間をえらびます（'+bk.menu+'分）</h3>';
-  if(!bk.pick)h+='<p class="sub">先に、日にちをえらんでください。</p>';
+  h+='<h3 style="margin-top:16px">3　日にちを選びます</h3>'+dateChips();
+  h+='<h3 style="margin-top:16px">4　はじまる時間を選びます（'+bk.menu+'分）</h3>';
+  if(!bk.pick)h+='<p class="sub">先に、日にちを選んでください。</p>';
   h+='<div class="chips">'+slotsFor(bk.menu).map(function(t){var bl=bk.pick&&isBlocked(bk.pick,t),dis=!bk.pick||bl||(t==='20:00'&&salon),on=bk.cands.some(function(c){return c.d===bk.pick&&c.t===t});return '<button class="chip'+(on?' on':'')+(dis?' off':'')+'" data-act="slot" data-v="'+t+'"'+(dis?' disabled':'')+' aria-pressed="'+on+'">'+t+(bl?'<br><small>予約済み</small>':(t==='20:00'?'<br><small>オンラインのみ</small>':''))+'</button>'}).join('')+'</div></section>';
-  h+='<section class="card"><h3 style="font-size:24px;margin:0 0 6px">えらんだ日時（3つまで）</h3>'+(bk.cands.length?bk.cands.map(function(c,i){return '<div class="cand"><span>'+esc(c.d)+'　'+c.t+'〜</span><button class="mini" data-act="rmc" data-i="'+i+'">はずす</button></div>'}).join(''):'<p>まだ、えらんでいません。</p>')+'</section>';
-  h+='<button class="btn" data-act="send"'+(bk.cands.length?'':' disabled')+'>'+(bk.cands.length?'この内容で申し込む':'日にちと時間を、1つ以上えらんでください')+'</button>';
+  h+='<section class="card"><h3 style="font-size:24px;margin:0 0 6px">選んだ日時（第3希望まで）</h3><p class="sub" style="margin:0 0 8px">ご都合のよい日時を、<b>2つ以上</b>選んでください（3つまで）。</p>'+(bk.cands.length?bk.cands.map(function(c,i){return '<div class="cand"><span>'+esc(c.d)+'　'+c.t+'〜</span><button class="mini" data-act="rmc" data-i="'+i+'">はずす</button></div>'}).join(''):'<p>まだ、選んでいません。</p>')+'</section>';
+  h+='<button class="btn" data-act="send"'+(bk.cands.length>=2?'':' disabled')+'>'+(bk.cands.length>=2?'この内容で申し込む':(bk.cands.length?'あと1つ、選んでください':'日にちと時間を、2つ以上選んでください'))+'</button>';
   h+='<button class="btn alt" data-act="summary">7日間の記録に戻る</button>';
   return h;
 }
@@ -450,7 +451,7 @@ document.addEventListener('click',function(e){
   else if(a==='rmc'){S.book.cands.splice(+b.getAttribute('data-i'),1);S.book.note='';save();render();}
   else if(a==='menu'){var mv=+b.getAttribute('data-v');S.book.menu=mv;S.book.note='';S.book.cands.forEach(function(c){if(mv===90&&c.t==='18:00')c.t='17:30';if(mv===30&&c.t==='17:30')c.t='18:00';});save();render();}
   else if(a==='fmt'){S.book.fmt=b.getAttribute('data-v');S.book.note='';if(S.book.fmt===SALON){var n0=S.book.cands.length;S.book.cands=S.book.cands.filter(function(c){return c.t!=='20:00'});if(S.book.cands.length<n0)S.book.note='20:00はオンラインのみなので、はずしました。';}save();render();}
-  else if(a==='send'){if(S.book.cands.length){S.book.sent=true;save();render(true);}}
+  else if(a==='send'){if(S.book.cands.length>=2){S.book.sent=true;save();render(true);}}
   else if(a==='rebook'){S.book.sent=false;save();render(true);}
 });
 document.addEventListener('input',function(e){if(e.target.id==='memo'){note(5).memo=e.target.value;save();}});
