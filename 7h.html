@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>セロトニンの分泌を助ける7つの習慣</title>
 <meta name="robots" content="noindex,nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QJ6M3QGF92"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QJ6M3QGF92');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
@@ -219,12 +221,16 @@ S.open=calcOpen();
 if(!S.open){var mx=1;for(var q=1;q<=7;q++)if(S.done&&S.done[q])mx=q;S.open=mx;}
 if(S.seen===undefined){S.seen=false;S.view='intro';}
 if(S.seen&&S.view!=='intro'){S.view='day';S.day=S.open;}
+if(Q.get('line'))S.unlocked=true;
+if(Q.get('via')==='shindan'){S.via=true;if(!S.seen){S.seen=true;S.view='day';S.day=1;}}
+if(Q.get('go')==='day1'&&!S.seen){S.seen=true;S.view='day';S.day=1;}
 if(Q.get('go')==='book'){S.view='book';S.seen=true;}
 if(S.book&&S.book.cands&&!S.book.menu)S.book.menu=30;
 if(!S.book||!S.book.cands){S.book={cands:[],pick:'',fmt:'オンライン',sent:false,note:''};}
 var app=document.getElementById('app');
 var timers=[],AC=null,rhy={on:false,i:0},tm={left:60,run:false};
 
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
 function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -275,8 +281,14 @@ function dayHTML(){
   h+=demoBar();
   h+='<header class="top"><div class="toprow"><div class="brand">なごみ</div><button class="help" data-act="intro">使い方</button></div><h1>セロトニンの分泌を助ける7つの習慣</h1></header>';
   h+='<div class="stamps">';
-  for(var i=1;i<=7;i++)h+='<button class="st'+(S.done[i]?' done':'')+(i>S.open?' lock':'')+(i===d?' cur':'')+'" data-act="go" data-d="'+i+'" aria-label="'+i+'日目'+(S.done[i]?'（やってみた）':'')+(i>S.open?'（まだ開きません）':'')+'">'+i+'</button>';
+  for(var i=1;i<=7;i++)h+='<button class="st'+(S.done[i]?' done':'')+(i>S.open||(i>=2&&locked())?' lock':'')+(i===d?' cur':'')+'" data-act="go" data-d="'+i+'" aria-label="'+i+'日目'+(S.done[i]?'（やってみた）':'')+(i>S.open?'（まだ開きません）':'')+'">'+i+'</button>';
   h+='</div><p class="legend">緑＝やってみた日　橙のふち＝いま見ている日　点線＝まだ開かない日</p>';
+  if(d>=2&&locked()){
+    h+=lineAsk();
+    h+='<button class="btn alt" data-act="go" data-d="1">1日目に戻る</button>';
+    h+='<button class="link" data-act="book">すぐに話してみたい方は、無料相談へ</button>';
+    return h;
+  }
   if(d>S.open){
     h+='<section class="card"><p class="label">'+d+'日目 ／ 7日間</p><h2>この日は、まだ開きません</h2><p>'+d+'日目は、その日の朝'+OPENAT+'に開きます。</p><p>先を急がず、1日ずつ、ゆっくり進めましょう。</p></section>';
     h+='<button class="btn" data-act="go" data-d="'+S.open+'">'+S.open+'日目に戻る</button>';
@@ -287,18 +299,28 @@ function dayHTML(){
   h+='<section class="card tool" id="tool">'+toolHTML(d)+'</section>';
   if(S.done[d]){
     h+='<div class="ok">'+(d<7?'今日の分、おつかれさまでした。できなかった日があっても大丈夫。気づいた日から、続きをどうぞ。':'7日間、おつかれさまでした。')+'</div>';
-    if(d<7&&d+1>S.open)h+='<div class="ok">'+(d+1)+'日目は、明日の朝'+OPENAT+'に開きます。</div>';
+    if(d<7&&d+1>S.open){if(!locked())h+='<div class="ok">'+(d+1)+'日目は、明日の朝'+OPENAT+'に開きます。</div>';}
     else h+=(d<7?'<button class="btn" data-act="go" data-d="'+(d+1)+'">'+(d+1)+'日目「'+esc(DAYS[d].s)+'」へ</button>':'<button class="btn" data-act="summary">7日間の記録を見る</button>');
     h+='<button class="link" data-act="undone">やってみたを取り消す</button>';
   }else{
     h+='<button class="btn" data-act="done">今日はやってみた</button>';
   }
+  if(locked())h+=lineAsk();
   h+='<button class="btn alt" data-act="book">無料相談のお申し込みへ</button>';
   h+='<button class="link" data-act="summary">7日間の記録を見る</button>';
   return h;
 }
 
 function demoBar(){return ''}
+
+/* 診断から来た人は、2日目からLINE経由でしか開かない（LINEのURLに ?line=1 を付けて渡す） */
+function locked(){return !!(S.via&&!S.unlocked)}
+function lineAsk(){
+  var url='https://line.me/R/ti/p/'+encodeURIComponent(LINE_IDS[lineDest()]);
+  var st='display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none';
+  if(S.line)return '<section class="blk nx" style="margin-top:0"><h3>LINEを開きました</h3><p>友だち追加のあとに届くメッセージの、URLを押してください。2日目からは、そこから開きます。</p><a class="btn alt" style="'+st+'" data-act="line" target="_blank" rel="noopener" href="'+url+'">もういちど、LINEを開く</a></section>';
+  return '<section class="blk nx" style="margin-top:0"><h3>2日目からは、LINEでお届けします</h3><p>友だち追加をすると、2日目からの習慣を開くURLが、すぐに届きます。毎朝'+OPENAT+'に、次の日が開きます。</p><p class="sub">友だち追加だけでOKです。メッセージを送る必要はありません。</p><a class="btn" style="'+st+'" data-act="line" target="_blank" rel="noopener" href="'+url+'">LINEで、2日目からを受け取る</a></section>';
+}
 
 function recText(d){
   var n=S.n[d]||{},t='';
@@ -432,7 +454,7 @@ document.addEventListener('click',function(e){
   else if(a==='dest'){S.dest=b.getAttribute('data-v');save();render();}
   else if(a==='reset'){S={type:S.type,day:1,open:1,view:'day',seen:true,done:{},n:{},book:{cands:[],pick:'',fmt:'オンライン',menu:30,sent:false,note:''}};save();render(true);}
   else if(a==='go'){S.day=+b.getAttribute('data-d');S.view='day';save();render(true);}
-  else if(a==='done'){S.done[S.day]=true;save();render();}
+  else if(a==='done'){S.done[S.day]=true;save();ev('habit_done',{day:S.day,via:S.via?'shindan':'line'});render();}
   else if(a==='undone'){delete S.done[S.day];save();render();}
   else if(a==='book'){S.view='book';save();render(true);}
   else if(a==='summary'){S.view='summary';save();render(true);}
@@ -443,6 +465,7 @@ document.addEventListener('click',function(e){
     else n[k]=(n[k]===v?null:v);
     save();render();
   }
+  else if(a==='line'){S.line=true;save();ev('line_click',{day:S.day});setTimeout(function(){render()},500);}
   else if(a==='rhy')rhyToggle();
   else if(a==='chew')chewTap();
   else if(a==='chewreset'){note(3).chew=0;save();render();}

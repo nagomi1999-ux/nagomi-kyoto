@@ -16,7 +16,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QJ6M3QGF92"></script>
@@ -138,6 +137,21 @@ html,body{overflow-x:hidden;min-height:100vh;background:var(--cream);font-family
 
 .result-note{font-size:16px;color:var(--text-mid);text-align:center;margin-top:12px;line-height:1.8;font-weight:500}
 .footer{margin-top:40px;text-align:center;font-size:15px;color:var(--text-mid);line-height:2.1}
+
+/* ===== 結果ページ（大きい字・濃い字） ===== */
+.res-type{font-size:20px;font-weight:700;letter-spacing:0.12em;color:var(--pink-dark);margin-bottom:6px}
+.res-title{font-family:'Noto Sans JP',sans-serif;font-size:28px;font-weight:700;color:var(--text);line-height:1.5}
+.res-hint{font-size:24px;font-weight:700;color:var(--text);margin-top:14px;line-height:1.6}
+.res-card{background:white;border:2px solid var(--pink-mid);border-radius:18px;padding:18px 16px;margin-top:14px;font-size:24px;line-height:1.8;color:var(--text);font-weight:500}
+.res-card p{margin:0 0 12px}
+.res-card p:last-child{margin-bottom:0}
+.res-next{background:var(--pink-light);border:2px solid var(--pink)}
+.res-label{font-size:20px;font-weight:700;color:var(--pink-dark)}
+.res-sub{font-size:22px;color:var(--text);font-weight:500}
+.btn-go{display:block;width:100%;min-height:72px;margin:6px 0 10px;padding:10px 14px;background:#9C3552;color:#fff;border:none;border-radius:18px;font-family:'Noto Sans JP',sans-serif;font-size:24px;font-weight:700;line-height:1.5;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn-go:active{transform:scale(.98)}
+.res-foot{font-size:22px;color:var(--text);font-weight:500}
+.res-more{display:inline-block;font-size:22px;font-weight:700;color:#9C3552;background:#fff;border:2px solid #9C3552;border-radius:999px;padding:10px 22px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -324,50 +338,35 @@ html,body{overflow-x:hidden;min-height:100vh;background:var(--cream);font-family
     </div>
   </div>
 
-  <!-- 診断完了：タイプをチラ見せ → 詳細はLINEで -->
+  <!-- 診断完了：結果と短い解説を見せて、7つの習慣の1日目へ（LINE登録は1日目の最後） -->
   <div class="step" id="step-result">
     <div class="result-header">
       <div class="welcome-flower">🌸</div>
-      <div class="result-title">診断おつかれさまでした</div>
-      <div style="margin-top:16px">
-        <div class="result-type" id="resultType"></div>
+      <div class="res-title">診断おつかれさまでした</div>
+      <div style="margin-top:14px">
+        <div class="res-type" id="resultType"></div>
         <div class="result-type-badge" id="resultBadge"></div>
       </div>
-      <div id="resultHint" style="font-family:'Noto Serif JP',serif;font-size:19px;color:var(--text-mid);margin-top:14px;line-height:1.7"></div>
-      <div id="resultBridge" style="font-family:'Noto Serif JP',serif;font-size:17px;color:var(--text-mid);margin-top:20px;line-height:2.0"></div>
+      <div class="res-hint" id="resultHint"></div>
     </div>
 
-    <!-- メインCTA：ボタンを最優先 -->
-    <div style="text-align:center;margin-top:4px">
-      <button class="btn-line" style="max-width:340px" onclick="openLine()">🌸 LINEで結果を受け取る</button>
-      <div id="lineGuide" style="font-size:14px;color:var(--text-mid);margin-top:10px;line-height:1.8"></div>
+    <div class="res-card" id="resultBody"></div>
+
+    <div class="res-card res-next">
+      <p class="res-label">つぎは</p>
+      <p>セロトニンを整える小さな習慣を、1日にひとつ、7日間。</p>
+      <p>1日目は「朝日を浴びる」です。</p>
+      <button class="btn-go" onclick="openDay1()">7つの習慣の、<br>1日目をひらく</button>
+      <p class="res-sub" id="resultSub">1日目は、いますぐ読めます。2日目からは、LINEでお届けします。</p>
     </div>
 
-    <!-- PCの方向けQR -->
-    <div class="device-box device-box-pc" style="margin-top:16px">
-      <div class="device-box-title">💻 PCの方はこちら</div>
-      <div class="device-box-note">スマホのカメラで、<br>QRコードを読み取ってください🌸</div>
-      <div class="qr-wrap"><div id="qr-code"></div></div>
-    </div>
-
-    <!-- プレゼント補足 -->
-    <div class="line-cta-box" style="margin-top:16px">
-      <div class="line-cta-badge">🎁 さらに、こんなプレゼントも</div>
-      <div class="line-gift-box">
-        <div class="line-gift-item" id="giftItem1"><strong>1・</strong>🌸 あなたの残高タイプの<br>詳しい解説<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（すぐに届きます）</span></div>
-        <div class="line-gift-item" id="giftItem2"><strong>2・</strong>🌷 <strong>7日間連続</strong>でお届け<br>「セロトニンの分泌を助ける<br>7つの習慣」<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（例：①朝日を浴びる ②リズム運動を取り入れる…など、今日からできる簡単な習慣を毎日1枚ずつ）</span></div>
-      </div>
-      <div class="addon-divider"><span class="addon-divider-text">+ もうひとつ</span></div>
-      <div class="addon-text">今の状況を誰かに話してみたい、<br>本当に変われるのか聞いてみたい——<br>そんな方には、30分の無料カウンセリングもご利用いただけます<br>（LINE登録後にご案内します）</div>
-    </div>
-
-    <div class="footer">
+    <div class="footer res-foot">
       脳活性エステ なごみ<br>
       京都府亀岡市 千代川駅 徒歩3分
     </div>
 
     <div style="text-align:center;margin-top:20px">
-      <a href="serotonin.html" style="display:inline-block;font-size:15px;color:#C4607A;background:#FDF0F3;border:1.5px solid #F2A7B8;border-radius:20px;padding:10px 22px;text-decoration:none;font-weight:500">🌿 脳活性エステについてもっと詳しく見る</a>
+      <a class="res-more" href="serotonin.html">🌿 脳活性エステについて見る</a>
     </div>
   </div>
 
@@ -431,33 +430,24 @@ const results = [
 ];
 
 let currentResultType = '';
+/* LINEのあいさつメッセージから来た人（すでに友だち）は ?from=line。2日目も閉じない */
+const FROM_LINE = new URLSearchParams(window.location.search).get('from') === 'line';
 
-/* 結果画面にタイプ情報を表示する共通関数 */
+const resultText = {
+  A: ['ひとまず、安心ですね。', '今後も、幸せホルモン「セロトニン」を意識した生活習慣を少しずつ取り入れることで、いまの状態をキープできます。'],
+  B: ['これ以上減らないように、幸せホルモン「セロトニン」を意識した生活習慣を、少しずつ取り入れてみてください。', '今が分かれ目です。むずかしいことはありません。'],
+  C: ['長年の疲れやストレスが積み重なっているのかもしれません。でも、ご安心ください。', '幸せホルモン「セロトニン」を意識した生活習慣を少しずつ取り入れることで、整っていく方法があります。']
+};
+
+/* 結果画面にタイプ情報と短い解説を表示する */
 function populateResult(r) {
   currentResultType = r.type;
-  // タイプ名＋一言だけ見せる（チラ見せ）
   document.getElementById('resultType').textContent = r.type + 'タイプ';
   document.getElementById('resultBadge').textContent = r.type;
   document.getElementById('resultHint').textContent = r.hint;
-  // ブリッジテキスト（ピンク枠内）
-  document.getElementById('resultBridge').innerHTML =
-    'あなたのタイプの詳しい解説を<br>LINEでお届けしますね。';
-  // LINE操作ガイド
-  document.getElementById('lineGuide').innerHTML =
-    'LINEを開くと「<strong>' + r.type + 'タイプでした</strong>」と<br>表示されるので、そのまま送信してください。';
-  // ギフト1：タイプ別の解説
-  document.getElementById('giftItem1').innerHTML =
-    '<strong>1・</strong>🌸 あなたの「<strong>' + r.type + 'タイプ</strong>」の<br>詳しい解説<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">（すぐに届きます）</span>';
-  // ギフト2：タイプ別の7つの習慣への導入文
-  var habit2 = {
-    A: '今の良い状態をキープするために、<br>ぜひ日々の生活に取り入れてみてください。',
-    B: 'これ以上減らさないために、<br>今日からできることを始めてみませんか？',
-    C: 'とても簡単な内容ばかりです。<br>まずは一つ、試してみてください。'
-  };
-  document.getElementById('giftItem2').innerHTML =
-    '<strong>2・</strong>🌷 <strong>7日間連続</strong>でお届け<br>「セロトニンの分泌を助ける<br>7つの習慣」<br><span style="font-size:15px;color:var(--text-mid);font-weight:400">' + habit2[r.type] + '<br>明日から毎日1つずつ届きます</span>';
-  // LINE関連
-  renderQrForType(r.type);
+  if (FROM_LINE) document.getElementById('resultSub').textContent = '1日目は、いますぐ読めます。毎朝6:00に、次の日が開きます。';
+  document.getElementById('resultBody').innerHTML =
+    resultText[r.type].map(function(t){ return '<p>' + t + '</p>'; }).join('');
 }
 
 function showResult() {
@@ -471,25 +461,10 @@ function showResult() {
   showStep('result');
 }
 
-function openLine() {
-  const msg = encodeURIComponent('残高' + currentResultType + 'でした');
-  window.location.href = 'https://line.me/R/oaMessage/@078ikxqn/?' + msg;
-}
-
-// PC用：残高タイプ別メッセージが自動入力された状態でLINEが開くQRコードを生成
-function renderQrForType(type) {
-  const qrContainer = document.getElementById('qr-code');
-  if (!qrContainer || typeof QRCode === 'undefined') return;
-  qrContainer.innerHTML = '';
-  const msg = encodeURIComponent('残高' + type + 'でした');
-  const url = 'https://line.me/R/oaMessage/@078ikxqn/?' + msg;
-  new QRCode(qrContainer, {
-    text: url,
-    width: 160,
-    height: 160,
-    colorDark: '#3D2B2B',
-    colorLight: '#ffffff'
-  });
+/* 7つの習慣の1日目へ（LINE登録なし）。タイプはURLに付けない */
+function openDay1() {
+  try { gtag('event', 'open_day1', { shindan_type: currentResultType }); } catch (e) {}
+  setTimeout(function(){ window.location.href = FROM_LINE ? '7h.html?line=1&go=day1' : '7h.html?via=shindan'; }, 150);
 }
 
 // ?test=A / ?test=B / ?test=C をURLに付けると、その結果画面に直接ジャンプできる（確認用）
